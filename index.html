@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" style=""><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心願禮單 — 卡片式禮物願望清單</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Main Container -->
+    <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-page-margin pt-8 sm:pt-12 pb-24 flex flex-col gap-8">
+
+      <!-- Collection Header -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3 max-w-prose">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">redeem</span>
+            <span data-editable="text" class="font-label text-label-md text-light-on-surface-variant">2027 願望清單</span>
+          </div>
+          <h1 data-editable="text" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">生活選物心願單</h1>
+          <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty">每一件收錄在這裡的器物，都是日常裡期待已久的小確幸。歡迎隨意瀏覽這份個人選物清單。</p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="share-list-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+            <span>分享禮單</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Wishlist Card Grid -->
+      <main>
+        <div id="wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: ASUS ZenWiFi BT10 -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_zenwifi_bt10.jpg" alt="ASUS ZenWiFi BT10" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">ASUS ZenWiFi BT10</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">Wi-Fi 7 三頻 Mesh 旗艦路由器，雙 10G 連接埠打造穩定高速的全屋無線網路體驗。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.asus.com/tw/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bt10/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: iPhone 18 Pro 512G -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_iphone_18_pro.jpg" alt="iPhone 18 Pro 512G" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">iPhone 18 Pro 512G</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">512GB 大容量與旗艦級影像系統，日常記錄生活與工作溝通最順手的隨身主力機。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.apple.com/tw/iphone-18-pro/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Apple Watch Series 12 -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_apple_watch_s12.jpg" alt="Apple Watch Series 12" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">Apple Watch Series 12</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">輕薄錶殼結合全天候健康與運動偵測，低調陪伴每一個日常移動時刻。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.apple.com/tw/apple-watch-series-12/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4: Mac mini M6 -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_mac_mini_m6.jpg" alt="Mac mini M6" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">Mac mini M6</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">極致精巧的鋁金屬機身蘊藏強悍效能，讓桌面維持俐落留白同時從容應對各項創作。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.apple.com/tw/mac-mini/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5: NETGEAR MS308E -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_netgear_ms308e.jpg" alt="NETGEAR MS308E" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">NETGEAR MS308E</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">8 埠 2.5G Multi-Gigabit 簡易網管交換器，為家用 NAS 與多台設備升級高速內網骨幹。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.netgearstore.com.tw/products/ms308e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 6: YAMAHA MT-09 -->
+          <article class="gift-card group flex flex-col h-full bg-light-surface-container-lowest rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+              <img src="./images/gift_yamaha_mt09.jpg" alt="YAMAHA MT-09" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-5 gap-3">
+              <header>
+                <h3 data-editable="text" class="font-title text-title-lg text-light-on-surface text-balance">YAMAHA MT-09</h3>
+              </header>
+              <p data-editable="text" class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2">三缸扭力大師，俐落街車線條與充沛加速感，週末晨跑山道最令人期待的夢想座駕。</p>
+              <footer class="mt-auto pt-3 flex items-center justify-end border-t border-light-surface-container">
+                <a data-editable-link="" href="https://www.yamaha-motor.com.tw/motor/motor_MT09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>商品連結</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Inline Editor Toolbar -->
+    <div id="inline-editor-bar" data-editor-ui="" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-light-surface-container-lowest/95 backdrop-blur-sm px-2.5 py-2 shadow-[0_8px_28px_-4px_rgba(25,28,26,0.14)] border border-light-outline-variant/40">
+      <button id="toggle-edit-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+        <span>編輯頁面</span>
+      </button>
+
+      <div id="edit-actions" class="flex items-center gap-2" hidden="">
+        <span class="hidden sm:inline-block px-2 font-label text-label-sm text-light-on-surface-variant">點擊文字或連結即可修改</span>
+        <button id="cancel-edit-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+          取消
+        </button>
+        <button id="save-html-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+          <span>儲存 HTML</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="animate-toast-enter fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-lg font-label text-label-md" hidden="">
+      <span id="toast-message">已進入編輯模式：點文字可直接改，點商品連結可改網址</span>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+
+
+
+</body></html>

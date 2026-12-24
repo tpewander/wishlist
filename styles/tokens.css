@@ -1,0 +1,96 @@
+/* Botanical Sage Design System — Base Tokens & Motion */
+:root {
+  --shadow-giftbox: 0 4px 20px -2px rgba(25, 28, 26, 0.05);
+  --shadow-giftbox-hover: 0 12px 28px -4px rgba(25, 28, 26, 0.09);
+  --shadow-surface-modal: 0 20px 48px -12px rgba(25, 28, 26, 0.18);
+  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Elevated Giftbox Card */
+.gift-card {
+  box-shadow: var(--shadow-giftbox);
+  transition: transform 220ms var(--ease-editorial), box-shadow 220ms var(--ease-editorial), background-color 150ms ease-out;
+}
+
+.gift-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-giftbox-hover);
+}
+
+/* Inline Visual Edit Mode */
+body.is-editing [data-editable] {
+  outline: 1.5px dashed rgba(17, 82, 55, 0.38);
+  outline-offset: 3px;
+  border-radius: 6px;
+  cursor: text;
+  transition: outline-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+body.is-editing [data-editable]:hover {
+  outline-color: #115237;
+  background-color: rgba(17, 82, 55, 0.04);
+}
+
+body.is-editing [data-editable]:focus {
+  outline: 2px solid #115237;
+  background-color: rgba(17, 82, 55, 0.06);
+}
+
+body.is-editing [data-editable-link] {
+  outline: 1.5px dashed rgba(141, 78, 14, 0.5);
+  outline-offset: 2px;
+}
+
+body.is-editing [data-editable-link]:hover {
+  outline-color: #8D4E0E;
+  background-color: rgba(255, 172, 101, 0.18);
+}
+
+body.is-editing .gift-card:hover {
+  transform: none;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-enter {
+  animation: toastEnter 200ms var(--ease-editorial) both;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .gift-card,
+  .animate-toast-enter,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gift-card:hover {
+    transform: none;
+  }
+}
